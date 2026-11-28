@@ -238,6 +238,10 @@ li .adt.dn span{text-decoration:line-through;color:var(--mu)}
 .as-t{padding:14px 12px;text-align:center;color:var(--mu);font-size:13px}
 .as button{display:block;width:100%;padding:16px;border:0;border-top:1px solid var(--bd);background:none;font-size:18px;color:var(--ac);cursor:pointer}
 .as .danger{color:#ff3b30}.as .cancel{font-weight:600}
+.pills{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
+.pl{display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border:1px solid var(--bd);border-radius:18px;background:var(--fill);color:var(--tx);font-size:14px;font-weight:500;cursor:pointer}
+.pl i{width:10px;height:10px;border-radius:50%;flex:none}
+.pl.on{background:var(--ac);border-color:var(--ac);color:#fff}
 </style>
 </head>
 <body>
@@ -263,7 +267,7 @@ li .adt.dn span{text-decoration:line-through;color:var(--mu)}
     <div id="ch"></div>
     <ul id="sl"></ul>
     <form id="sf">
-      <select id="ssub" aria-label="Предмет"></select>
+      <input type="hidden" id="ssub"><div class="pills" id="spills" role="radiogroup" aria-label="Предмет пробника"></div>
       <input type="number" id="sval" min="0" max="100" step="1" placeholder="Балл 0–100" required>
       <input type="date" id="sdt" aria-label="Дата пробника">
       <button type="submit">Добавить балл</button>
@@ -384,7 +388,11 @@ $('#f').onsubmit=e=>{e.preventDefault();
   save();$('#tx').value='';$('#tm').value='';$('#te').value='';render();drawSettings();closeOv()};
 render();
 const DAYN=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
-function fillSubs(){$('#ssub').innerHTML=S.subs.map(k=>`<option value="${k}">${esc(nm(k))}</option>`).join('')}
+function fillSubs(){
+  const h=$('#ssub');if(!S.subs.includes(h.value))h.value=S.subs[0]||'';
+  $('#spills').innerHTML=S.subs.length?S.subs.map(k=>`<button type="button" class="pl${k===h.value?' on':''}" data-pl="${k}" role="radio" aria-checked="${k===h.value}"><i style="background:${CATS[k][1]}"></i>${esc(nm(k))}</button>`).join(''):'<div class="gt">Сначала отметьте свои предметы в блоке «Цели по баллам».</div>';
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pl]');if(b){$('#ssub').value=b.dataset.pl;fillSubs()}});
 function drawSettings(){
   $('#stb').innerHTML='<p class="hint">Переименуйте предметы под себя.</p>'
    +Object.keys(CATS).map(k=>`<label class="cn"><i style="background:${CATS[k][1]}"></i><input type="text" data-cn="${k}" value="${esc(nm(k))}" maxlength="24" aria-label="Название"></label>`).join('')
