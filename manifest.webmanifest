@@ -1,0 +1,1 @@
+{"name": "План ЕГЭ", "short_name": "План ЕГЭ", "start_url": "./index.html", "scope": "./", "display": "standalone", "background_color": "#1f6f5c", "theme_color": "#1f6f5c", "lang": "ru", "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"}]}
