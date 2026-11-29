@@ -179,7 +179,7 @@ body::before{background:radial-gradient(70% 45% at 10% 0%,#8fc0ff 0,transparent 
 :root[data-theme="dark"]{--sheet:rgba(28,30,40,.86)}
 .wk{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;margin:14px 0 6px}
 .wk h2{margin:0;flex:1;min-width:0;font-size:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.wk h2.sm{font-size:17px}
+.wk h2.hsm{font-size:17px}
 .nav{display:flex;gap:6px;flex:none}
 .nav button{width:36px;height:36px;padding:0;font-size:18px;line-height:1}
 .nav .t{width:auto;padding:0 12px;font-size:14px}
@@ -242,6 +242,90 @@ li .adt.dn span{text-decoration:line-through;color:var(--mu)}
 .pl{display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border:1px solid var(--bd);border-radius:18px;background:var(--fill);color:var(--tx);font-size:14px;font-weight:500;cursor:pointer}
 .pl i{width:10px;height:10px;border-radius:50%;flex:none}
 .pl.on{background:var(--ac);border-color:var(--ac);color:#fff}
+
+/* ---------- v3: даты экзаменов, месяц, графики ---------- */
+.exl{background:var(--card);border:1px solid var(--hi);border-radius:20px;box-shadow:var(--sh);padding:0 14px;margin:6px 0 14px;text-align:left;-webkit-backdrop-filter:blur(30px) saturate(190%);backdrop-filter:blur(30px) saturate(190%)}
+.exl .sph{padding:12px 0}
+.exb{padding-bottom:6px}
+.er{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--bd)}
+.er i{width:12px;height:12px;border-radius:4px;flex:none}
+.en{flex:1;min-width:0}
+.en span{display:block;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.en small{color:var(--mu);font-size:12.5px}
+.er input{width:150px;flex:none}
+.wk h2{display:flex;min-width:0}
+.ttl{display:inline-flex;align-items:center;gap:6px;max-width:100%;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:left}
+.tt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.tchev{width:16px;height:16px;flex:none;color:var(--ac);transition:transform .2s}.tchev.up{transform:rotate(180deg)}
+#top,.dayhead,#allday{touch-action:pan-y}
+.dow{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:11px;color:var(--mu);text-transform:uppercase;margin-top:8px}
+.mg{display:grid;grid-template-columns:repeat(7,1fr);margin:2px 0 8px}
+.mg .d strong{width:34px;height:34px;font-size:16px;margin:2px auto 0}
+.mg .d.out strong{opacity:.32}
+.dots{display:flex;gap:3px;justify-content:center;height:6px;margin-top:3px}
+.dots i{width:5px;height:5px;border-radius:50%}
+.tlc{max-height:min(58vh,480px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.sc-card{background:var(--card);border:1px solid var(--hi);border-radius:20px;box-shadow:var(--sh);padding:12px 12px 8px;margin-bottom:10px;-webkit-backdrop-filter:blur(30px) saturate(190%);backdrop-filter:blur(30px) saturate(190%)}
+.sc-card svg{display:block}
+.sc-card .gt{margin:2px 0 4px}
+.sc-h{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.sc-h i{width:12px;height:12px;border-radius:4px;flex:none}
+.sc-h b{flex:1;min-width:0;font-size:16px}
+.sc-h span{font-size:12.5px;color:var(--mu);text-align:right}
+.avgh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+#sl{margin-top:12px}
+#sf{margin-top:4px}
+#hero{padding-top:46px}
+
+/* ---------- дневник ---------- */
+textarea{grid-column:1/-1;width:100%;min-height:78px;resize:none;background:var(--fill);border:0;border-radius:12px;padding:11px 12px;color:var(--tx);font:inherit}
+#ef,#nf{grid-template-columns:1fr;margin-top:0}
+.sec-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:22px 0 8px}
+.sec-h h3{margin:0;font-size:18px}
+#ecnt{margin:8px 2px}
+#el,#nl{margin-top:8px}
+li.fx .adt span{text-decoration:line-through;color:var(--mu)}
+li.note .adt span{white-space:pre-wrap}
+li.err .adt,li.note .adt{flex:1;min-width:0}
+li.err .adt span,li.note .adt span{display:block;overflow-wrap:anywhere}
+li.err .adt small,li.note .adt small{display:block;font-size:12.5px;color:var(--mu)}
+.moods{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:6px 0 10px}
+.mo{background:var(--fill);border:1px solid transparent;border-radius:14px;padding:8px 0 6px;color:var(--tx);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+.mo span{font-size:26px;line-height:1.1}.mo small{font-size:10.5px;color:var(--mu)}
+.mo.on{border-color:var(--ac);background:var(--card)}
+.mstrip{display:grid;grid-template-columns:repeat(14,1fr);gap:3px;margin-bottom:4px}
+.md{background:none;border:0;padding:2px 0;cursor:pointer;color:var(--mu)}
+.md i{display:block;height:22px;border-radius:7px;background:var(--fill)}
+.md small{display:block;font-size:9.5px;margin-top:2px}
+.md.sel i{outline:2px solid var(--ac);outline-offset:1px}
+
+/* ---------- v4 ---------- */
+.smalls{display:flex;gap:16px;overflow-x:auto;padding:14px 12px 10px;margin:6px 0 12px;background:var(--card);border:1px solid var(--hi);border-radius:24px;box-shadow:var(--sh);text-align:center;-webkit-backdrop-filter:blur(30px) saturate(190%);backdrop-filter:blur(30px) saturate(190%);touch-action:pan-x pan-y}
+.smalls[hidden]{display:none}
+.smalls::before,.smalls::after{content:"";margin:auto}
+.sm{flex:none;width:92px}
+.smr{position:relative;width:56px;height:56px;margin:0 auto 6px}
+.smn{position:absolute;inset:0;display:grid;place-items:center;font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
+.smt{display:block;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sm small{display:block;font-size:11.5px;color:var(--mu);margin-top:1px;white-space:nowrap}
+.ctabs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.cp{padding:8px 14px;border-radius:18px;border:1px solid var(--pc);background:var(--pb);color:var(--tx);font-size:14px;font-weight:600;cursor:pointer}
+.cp.ac{--pc:var(--ac);--pb:color-mix(in srgb,var(--ac) 16%,transparent);--pt:#fff}
+.cp.on{background:var(--pc);color:var(--pt,#fff)}
+.eb{display:grid;grid-template-columns:54px 1fr 40px 22px;align-items:center;gap:8px;padding:5px 0}
+.eb .bar{margin:0}.eb b{text-align:right;font-size:14px}.eb small{color:var(--mu);text-align:right;font-size:12px}
+.en2{font-size:14px;font-weight:600}
+#estat{margin-top:22px}#estat h3{margin:0 0 8px;font-size:18px}
+.exl .er:first-child{border-top:0}
+#stb.exl{padding:12px 14px}
+.emb .w{padding-top:56px}
+.emb .th{top:60px}
+.fm.ok{color:var(--ac)}
+.fm .link{padding:0 0 0 6px;font-size:inherit}
+.eb{grid-template-columns:54px 1fr 40px 20px 28px}
+.em{width:26px;height:26px;padding:0;border:0;border-radius:50%;background:var(--fill);color:var(--mu);font-size:16px;line-height:1;cursor:pointer}
+#nav button{font-size:11.5px;white-space:nowrap;min-width:0}
+#nav button[data-p=p4]{flex:1.45}
 </style>
 </head>
 <body>
@@ -252,34 +336,72 @@ li .adt.dn span{text-decoration:line-through;color:var(--mu)}
   <header id="hero">
     <div class="t4" id="tm4"></div>
     <button type="button" id="tg" class="tg"></button>
-    <label class="exam">Дата экзамена <input type="date" id="exam"></label>
+    <div class="smalls" id="smalls" hidden></div>
   </header>
   <div id="top"></div>
   <div class="dayhead"><h3 id="dt"></h3><div class="sub2"><span id="ds"></span><button class="link" id="carry">Перенести на завтра</button></div></div>
   <div id="allday"></div>
   <div class="tlc"><div id="tl"></div></div>
-  <details id="st"><summary>Названия предметов и повторы</summary><div id="stb"></div></details>
   </div>
   <div id="p2" hidden>
     <h2 class="ph">Статистика</h2>
     <section id="sc">
     <h3>Баллы пробников</h3>
-    <div id="ch"></div>
-    <ul id="sl"></ul>
+    <div class="ctabs" id="ctabs"></div>
+    <div id="cpanel"></div>
     <form id="sf">
       <input type="hidden" id="ssub"><div class="pills" id="spills" role="radiogroup" aria-label="Предмет пробника"></div>
       <input type="number" id="sval" min="0" max="100" step="1" placeholder="Балл 0–100" required>
       <input type="date" id="sdt" aria-label="Дата пробника">
       <button type="submit">Добавить балл</button>
     </form>
+    <ul id="sl"></ul>
   </section>
-  <section id="gsec"><h3>Цели по баллам</h3><div id="gs"></div></section>
+  <section id="estat"><h3>Ошибки по заданиям</h3><div class="ctabs" id="etabs"></div><div id="epanel"></div></section>
   <section id="wsec"><h3>Эта неделя</h3><div id="ws"></div></section>
+  </div>
+  <div id="p3" hidden>
+    <h2 class="ph">Дневник</h2>
+    <section class="sc-card" id="mood"></section>
+    <section id="errs">
+      <div class="sec-h"><h3>Ошибки с пробников</h3></div>
+      <form id="ef">
+        <input type="hidden" id="esub"><div class="pills" id="epills" role="radiogroup" aria-label="Предмет ошибки"></div>
+        <input type="text" id="en" inputmode="numeric" maxlength="8" placeholder="Номер задания, например 12" required>
+        <button type="submit">Записать ошибку</button>
+        <div class="fm" id="efm" role="status"></div>
+      </form>
+      <p class="hint2">Пояснение не нужно: запись влияет только на процент ошибок на экране «Статистика».</p>
+    </section>
+    <section id="notes">
+      <div class="sec-h"><h3>Заметки</h3></div>
+      <form id="nf">
+        <textarea id="nt" maxlength="1000" placeholder="Мысли, планы, что хочется запомнить" required></textarea>
+        <button type="submit">Сохранить заметку</button>
+      </form>
+      <ul id="nl"></ul>
+    </section>
+    <p class="hint2" style="text-align:center;margin-top:18px">Записи хранятся только на этом устройстве.</p>
+  </div>
+  <div id="p4" hidden>
+    <h2 class="ph">Персонализация</h2>
+    <section id="gsec" style="margin-bottom:18px"><h3>Мои предметы и цели по баллам</h3><div id="gs"></div></section>
+    <section id="exs">
+      <div class="sec-h" style="margin-top:4px"><h3>Даты экзаменов</h3></div>
+      <div class="exl" id="exl"></div>
+      <p class="hint2">Здесь по одной строке на каждый предмет, который вы отметили выше.</p>
+    </section>
+    <section id="names">
+      <div class="sec-h"><h3>Названия предметов и повторы</h3></div>
+      <div class="exl" id="stb"></div>
+    </section>
   </div>
 </div>
 <nav id="nav" aria-label="Разделы">
   <button class="on" data-p="p1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>План</button>
   <button data-p="p2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V11M12 20V4M19 20v-6"/></svg>Статистика</button>
+  <button data-p="p3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg>Дневник</button>
+  <button data-p="p4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Персонализация</button>
 </nav>
 <button type="button" id="fab" aria-label="Добавить дело"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
 <div class="ov" id="ov1" hidden><div id="sheet" role="dialog" aria-modal="true" aria-labelledby="sht"><div class="grab"></div>
@@ -298,10 +420,12 @@ li .adt.dn span{text-decoration:line-through;color:var(--mu)}
 <script>
 const $=s=>document.querySelector(s);
 const CATS={mat:['Математика','#007aff'],rus:['Русский','#ff3b30'],soc:['Обществознание','#ff2d55'],his:['История','#a2845e'],phy:['Физика','#32ade6'],chem:['Химия','#34c759'],inf:['Информатика','#5856d6'],bio:['Биология','#8bc34a'],geo:['География','#ffcc00'],lit:['Литература','#af52de'],eng:['Иностранный язык','#64d2ff'],oth:['Другой предмет','#8e8e93'],mock:['Пробник','#ff9500'],life:['Личное','#30b0c7'],rest:['Отдых','#bf5af2']};
-let S={tasks:[],exam:'',cats:{},rec:[],skip:[],scores:[],goals:{},subs:null,tmode:'t',theme:null,spOpen:true};
+let S={tasks:[],exam:'',cats:{},rec:[],skip:[],scores:[],goals:{},subs:null,tmode:'t',theme:null,spOpen:true,exams:{},exOpen:true,mood:{},notes:[],errs:[],errOpenOnly:false};
 try{S=Object.assign(S,JSON.parse(localStorage.getItem('egeplan')||'{}'))}catch(e){}
 const SUBJ=['mat','rus','soc','his','phy','chem','inf','bio','geo','lit','eng','oth'];
 if(!Array.isArray(S.subs)){const u=SUBJ.filter(k=>S.scores.some(x=>x.sub===k)||S.goals[k]>=1);S.subs=u.length?u:['mat','rus']}
+if(!S.exams)S.exams={};
+if(S.exam){S.subs.forEach(k=>{if(!S.exams[k])S.exams[k]=S.exam});S.exam=''}
 const save=()=>{try{localStorage.setItem('egeplan',JSON.stringify(S))}catch(e){}};
 const pad=n=>String(n).padStart(2,'0');
 const key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
@@ -319,8 +443,8 @@ function gen(keys){let ch=false;S.rec.forEach(r=>keys.forEach((k,i)=>{
   if(k<r.start||!r.days.includes(i))return;
   if(S.skip.includes(r.id+'|'+k)||S.tasks.some(t=>t.rid===r.id&&t.date===k))return;
   S.tasks.push({id:uid(),date:k,text:r.text,time:r.time,end:r.end,cat:r.cat,done:false,rid:r.id});ch=true}));return ch}
-$('#exam').value=S.exam||'';
 
+let view='week',lastSel=null;
 function rgba(h,a){const n=parseInt(h.slice(1),16);return `rgba(${n>>16},${n>>8&255},${n&255},${a})`}
 function render(){
   const today=key(new Date()),sd=parse(sel),m0=mon(sd);
@@ -330,14 +454,17 @@ function render(){
         MS=['янв','фев','мар','апр','май','июн','июл','авг','сен','окт','ноя','дек'],
         WD=['Понедельник','Вторник','Среда','Четверг','Пятница','Суббота','Воскресенье'];
   const a=days[0],b=days[6];
-  let lab=a.getMonth()===b.getMonth()?MF[b.getMonth()]+' '+b.getFullYear()
+  let lab;
+  if(view==='month')lab=MF[sd.getMonth()]+' '+sd.getFullYear();
+  else lab=a.getMonth()===b.getMonth()?MF[b.getMonth()]+' '+b.getFullYear()
     :a.getFullYear()===b.getFullYear()?MS[a.getMonth()]+' – '+MS[b.getMonth()]+' '+b.getFullYear()
-    :MS[a.getMonth()]+' '+a.getFullYear()+' – '+MS[b.getMonth()]+' '+b.getFullYear();
+    :MS[a.getMonth()]+' ’'+String(a.getFullYear()).slice(2)+' – '+MS[b.getMonth()]+' ’'+String(b.getFullYear()).slice(2);
   lab=lab.charAt(0).toUpperCase()+lab.slice(1);
-  $('#top').innerHTML=`<div class="wk"><h2${lab.length>14?' class="sm"':''}>${lab}</h2><div class="nav"><button data-w="-1" aria-label="Предыдущая неделя">‹</button><button class="t" data-w="0">Сегодня</button><button data-w="1" aria-label="Следующая неделя">›</button></div></div>
-    <div class="days">${days.map((d,i)=>{const k=key(d),ts=S.tasks.filter(t=>t.date===k);
+  const chev='<svg class="tchev'+(view==='month'?' up':'')+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+  const head=`<div class="wk"><h2${lab.length>12?' class="hsm"':''}><button type="button" class="ttl" data-mv aria-label="${view==='month'?'Показать неделю':'Показать месяц'}"><span class="tt">${lab}</span>${chev}</button></h2><div class="nav"><button data-w="-1" aria-label="${view==='month'?'Предыдущий месяц':'Предыдущая неделя'}">‹</button><button class="t" data-w="0">Сегодня</button><button data-w="1" aria-label="${view==='month'?'Следующий месяц':'Следующая неделя'}">›</button></div></div>`;
+  $('#top').innerHTML=head+(view==='month'?monthHtml(sd,today):`<div class="days">${days.map((d,i)=>{const k=key(d),ts=S.tasks.filter(t=>t.date===k);
       const cls=['d',k===sel?'on':'',k===today?'today':'',ts.length?'has':'',ts.length&&ts.every(t=>t.done)?'all':''].join(' ');
-      return `<button class="${cls}" data-d="${k}"><small>${DN[i]}</small><strong>${d.getDate()}</strong><em>.</em></button>`}).join('')}</div>`;
+      return `<button class="${cls}" data-d="${k}"><small>${DN[i]}</small><strong>${d.getDate()}</strong><em>.</em></button>`}).join('')}</div>`);
   $('#dt').textContent=WD[(sd.getDay()+6)%7]+', '+sd.getDate()+' '+MN[sd.getMonth()];
   const dt=S.tasks.filter(t=>t.date===sel);
   const timed=dt.filter(t=>t.time).sort((x,y)=>x.time.localeCompare(y.time)),free=dt.filter(t=>!t.time);
@@ -348,7 +475,7 @@ function render(){
   $('#allday').innerHTML=free.length?'<div class="cap">Без времени</div><ul>'+free.map(t=>`<li class="ad" style="--c:${CATS[t.cat][1]}"><button class="ck${t.done?' on':''}" data-ck="${t.id}" aria-label="Отметить выполненным">${t.done?'✓':''}</button><button class="adt${t.done?' dn':''}" data-ev="${t.id}"><span>${esc(t.text)}</span><small>${esc(nm(t.cat))}${t.rid?' · повтор':''}</small></button></li>`).join('')+'</ul>':'';
   // расписание по часам
   const HP=52,ev=timed.map(t=>{const s0=mn(t.time);let e0=t.end?mn(t.end):s0+60;e0=Math.min(Math.max(e0,s0+15),1440);return{t,s:s0,e:e0}});
-  const H0=Math.min(8,...ev.map(x=>Math.floor(x.s/60))),H1=Math.max(21,...ev.map(x=>Math.ceil(x.e/60)));
+  const H0=0,H1=24;
   const out=[];let cl=[],cEnd=0;
   const flush=()=>{const n=Math.max(...cl.map(x=>x.col))+1;cl.forEach(x=>{x.n=n;out.push(x)});cl=[]};
   ev.forEach(x=>{if(cl.length&&x.s>=cEnd){flush();cEnd=0}
@@ -356,17 +483,21 @@ function render(){
     x.col=c;cl.push(x);cEnd=Math.max(cEnd,x.e)});
   if(cl.length)flush();
   let h='';
-  for(let i=H0;i<=H1;i++){const y=(i-H0)*HP;h+=`<div class="hl" style="top:${y}px"><span>${pad(i)}:00</span><i></i></div>`;if(i<H1)h+=`<div class="hr" data-hr="${i}" style="top:${y}px;height:${HP}px"></div>`}
+  for(let i=H0;i<=H1;i++){const y=(i-H0)*HP;h+=`<div class="hl" style="top:${y}px"><span>${pad(i%24)}:00</span><i></i></div>`;if(i<H1)h+=`<div class="hr" data-hr="${i}" style="top:${y}px;height:${HP}px"></div>`}
   h+='<div class="evs">'+out.map(x=>{const t=x.t,c=CATS[t.cat][1];
     return `<button class="ev${t.done?' dn':''}" data-ev="${t.id}" style="top:${(x.s-H0*60)*HP/60}px;height:${Math.max((x.e-x.s)*HP/60-2,24)}px;left:${x.col*100/x.n}%;width:calc(${100/x.n}% - 2px);--c:${c};--cb:${rgba(c,.24)}"><b>${esc(t.text)}</b><small>${t.time}${t.end?'–'+t.end:''} · ${esc(nm(t.cat))}</small></button>`}).join('')+'</div>';
   if(sel===today){const n=new Date(),m=n.getHours()*60+n.getMinutes();if(m>=H0*60&&m<=H1*60)h+=`<div class="now" style="top:${(m-H0*60)*HP/60}px"></div>`}
   $('#tl').style.height=(H1-H0)*HP+'px';$('#tl').innerHTML=h;
+  if(lastSel!==sel){const q=new Date(),box=document.querySelector('.tlc');
+    const an=sel===today?q.getHours()*60+q.getMinutes()-90:ev.length?Math.min(...ev.map(x=>x.s))-40:8*60;
+    box.scrollTop=Math.max(0,(an-H0*60)*HP/60);lastSel=sel}
   drawStats();tick();
 }
 document.addEventListener('click',e=>{
-  const el=e.target.closest('[data-w],[data-d],[data-x]'); if(!el) return;
-  if(el.dataset.d) sel=el.dataset.d;
-  if(el.dataset.w!==undefined){const w=+el.dataset.w, d=w?parse(sel):new Date(); if(w) d.setDate(d.getDate()+7*w); sel=key(d)}
+  const el=e.target.closest('[data-w],[data-d],[data-x],[data-mv]'); if(!el) return;
+  if(el.dataset.d){sel=el.dataset.d;view='week'}
+  if(el.dataset.mv!==undefined)view=view==='month'?'week':'month';
+  if(el.dataset.w!==undefined){const w=+el.dataset.w;if(w)shift(w);else sel=key(new Date())}
   if(el.dataset.x){const tk=S.tasks.find(t=>t.id===el.dataset.x);if(tk&&tk.rid)S.skip.push(tk.rid+'|'+tk.date);S.tasks=S.tasks.filter(t=>t.id!==el.dataset.x);save()}
   render();
 });
@@ -390,7 +521,7 @@ render();
 const DAYN=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
 function fillSubs(){
   const h=$('#ssub');if(!S.subs.includes(h.value))h.value=S.subs[0]||'';
-  $('#spills').innerHTML=S.subs.length?S.subs.map(k=>`<button type="button" class="pl${k===h.value?' on':''}" data-pl="${k}" role="radio" aria-checked="${k===h.value}"><i style="background:${CATS[k][1]}"></i>${esc(nm(k))}</button>`).join(''):'<div class="gt">Сначала отметьте свои предметы в блоке «Цели по баллам».</div>';
+  $('#spills').innerHTML=S.subs.length?S.subs.map(k=>`<button type="button" class="pl${k===h.value?' on':''}" data-pl="${k}" role="radio" aria-checked="${k===h.value}"><i style="background:${CATS[k][1]}"></i>${esc(nm(k))}</button>`).join(''):'<div class="gt">Сначала отметьте свои предметы на экране «Персонализация».</div>';
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-pl]');if(b){$('#ssub').value=b.dataset.pl;fillSubs()}});
 function drawSettings(){
@@ -418,27 +549,63 @@ $('#sf').onsubmit=e=>{e.preventDefault();
   const v=Math.round(Number($('#sval').value));if(!(v>=0&&v<=100)||!$('#ssub').value)return;
   S.scores.push({id:uid(),date:$('#sdt').value||key(new Date()),sub:$('#ssub').value,score:v});
   $('#sval').value='';save();drawScores()};
-function drawScores(){
-  const sc=S.scores.slice().sort((a,b)=>a.date.localeCompare(b.date));
-  const fd=k=>k.slice(8)+'.'+k.slice(5,7),ch=$('#ch');
-  if(sc.length<2){ch.innerHTML='<div class="empty">Добавьте хотя бы два результата, и здесь появится график.</div>'}
-  else{
-    const W=520,H=220,L=34,R=12,T=10,B=26;
-    const ts=sc.map(x=>parse(x.date).getTime()),t0=Math.min(...ts),t1=Math.max(...ts);
-    const X=t=>t1===t0?(L+W-R)/2:L+(t-t0)/(t1-t0)*(W-L-R),Y=v=>T+(100-v)/100*(H-T-B);
-    let g='';
-    [0,50,100].forEach(v=>{g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" style="stroke:var(--bd)"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end" style="fill:var(--mu)" font-size="11">${v}</text>`});
-    g+=`<text x="${L}" y="${H-6}" style="fill:var(--mu)" font-size="11">${fd(sc[0].date)}</text><text x="${W-R}" y="${H-6}" text-anchor="end" style="fill:var(--mu)" font-size="11">${fd(sc[sc.length-1].date)}</text>`;
-    S.subs.forEach(k=>{const pts=sc.filter(x=>x.sub===k);if(!pts.length)return;
-      const c=CATS[k][1],xy=pts.map(x=>[X(parse(x.date).getTime()),Y(x.score)]);
-      const gl=S.goals[k];if(gl>=1)g+=`<line x1="${L}" x2="${W-R}" y1="${Y(gl)}" y2="${Y(gl)}" stroke="${c}" stroke-width="1.5" stroke-dasharray="5 5" opacity=".6"/>`;
-      if(xy.length>1)g+=`<polyline fill="none" stroke="${c}" stroke-width="2.5" stroke-linejoin="round" points="${xy.map(p=>p.join(',')).join(' ')}"/>`;
-      xy.forEach(p=>g+=`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="${c}"/>`)});
-    ch.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="График баллов пробников">${g}</svg><div class="lg">${S.subs.filter(k=>sc.some(x=>x.sub===k)).map(k=>`<span><i style="background:${CATS[k][1]}"></i>${esc(nm(k))}</span>`).join('')}${S.subs.some(k=>S.goals[k]>=1)?'<span>пунктир — цель</span>':''}</div>`;
-  }
-  $('#sl').innerHTML=sc.slice(-6).reverse().map(x=>`<li style="--c:${CATS[x.sub][1]}"><span class="x">${esc(nm(x.sub))}<span class="m">${fd(x.date)}</span></span><b>${x.score}</b><button data-sd="${x.id}" aria-label="Удалить">×</button></li>`).join('');
-  drawGoals();
+function fd(k){return k.slice(8)+'.'+k.slice(5,7)}
+function f1(v){return String(Math.round(v*10)/10).replace('.',',')}
+function lineChart(pts,c,goal){
+  const W=520,H=170,L=34,R=14,T=12,B=24;
+  const ts=pts.map(p=>parse(p.d).getTime()),t0=Math.min(...ts),t1=Math.max(...ts);
+  const X=t=>t1===t0?(L+W-R)/2:L+(t-t0)/(t1-t0)*(W-L-R),Y=v=>T+(100-v)/100*(H-T-B);
+  let g='';
+  [0,50,100].forEach(v=>{g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" style="stroke:var(--bd)"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end" style="fill:var(--mu)" font-size="11">${v}</text>`});
+  g+=`<text x="${L}" y="${H-6}" style="fill:var(--mu)" font-size="11">${fd(pts[0].d)}</text>`;
+  if(pts.length>1)g+=`<text x="${W-R}" y="${H-6}" text-anchor="end" style="fill:var(--mu)" font-size="11">${fd(pts[pts.length-1].d)}</text>`;
+  if(goal>=1)g+=`<line x1="${L}" x2="${W-R}" y1="${Y(goal)}" y2="${Y(goal)}" style="stroke:${c}" stroke-width="1.5" stroke-dasharray="5 5" opacity=".7"/>`;
+  const xy=pts.map(p=>[X(parse(p.d).getTime()),Y(p.v)]);
+  if(xy.length>1)g+=`<polyline fill="none" style="stroke:${c}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="${xy.map(p=>p.join(',')).join(' ')}"/>`;
+  xy.forEach(p=>g+=`<circle cx="${p[0]}" cy="${p[1]}" r="4" style="fill:${c}"/>`);
+  const lp=xy[xy.length-1];g+=`<text x="${lp[0]}" y="${lp[1]-9}" text-anchor="end" style="fill:var(--tx)" font-size="12" font-weight="600">${f1(pts[pts.length-1].v)}</text>`;
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="График баллов">${g}</svg>`;
 }
+let scTab=null,esTab=null;
+function textOn(h){const n=parseInt(h.slice(1),16);return (0.299*(n>>16)+0.587*(n>>8&255)+0.114*(n&255))>170?'#000':'#fff'}
+function tabBtn(attr,k,label,on){const c=CATS[k]?CATS[k][1]:null;
+  return `<button type="button" class="cp${c?'':' ac'}${on?' on':''}" ${attr}="${k}" aria-pressed="${on}"${c?` style="--pc:${c};--pb:${rgba(c,.16)};--pt:${textOn(c)}"`:''}>${esc(label)}</button>`}
+function drawScores(){
+  const sc=S.scores.filter(x=>S.subs.includes(x.sub)).sort((a,b)=>a.date.localeCompare(b.date));
+  if(scTab&&scTab!=='avg'&&!S.subs.includes(scTab))scTab=null;
+  $('#ctabs').innerHTML=tabBtn('data-ct','avg','Средние баллы',scTab==='avg')+S.subs.map(k=>tabBtn('data-ct',k,nm(k),scTab===k)).join('');
+  let panel='<div class="gt" style="padding:4px 2px 8px">Нажмите на вкладку, чтобы увидеть график.</div>';
+  if(scTab==='avg'){
+    const mean=sc.length?sc.reduce((a,x)=>a+x.score,0)/sc.length:null;
+    const wk={};sc.forEach(x=>{const k=key(mon(parse(x.date)));(wk[k]=wk[k]||[]).push(x.score)});
+    const wpts=Object.keys(wk).sort().map(d=>({d,v:wk[d].reduce((a,b)=>a+b,0)/wk[d].length}));
+    const gl=S.subs.map(k=>S.goals[k]).filter(v=>v>=1),gAvg=gl.length?gl.reduce((a,b)=>a+b,0)/gl.length:0;
+    panel=`<div class="sc-card"><div class="avgh"><div class="big2">${mean==null?'–':f1(mean)}</div><div class="hint2">Средний балл по всем пробникам${sc.length?' · '+sc.length+' '+plural(sc.length,['результат','результата','результатов']):''}${gAvg?' · цель в среднем '+f1(gAvg):''}</div></div>${wpts.length?lineChart(wpts,'var(--ac)',gAvg)+'<div class="gt">Среднее по неделям, пунктир — средняя цель</div>':'<div class="gt">Добавьте результат пробника, и здесь появится график среднего балла.</div>'}</div>`;
+  }else if(scTab){
+    const k=scTab,pts=sc.filter(x=>x.sub===k).map(x=>({d:x.date,v:x.score})),g=S.goals[k];
+    const av=pts.length?pts.reduce((a,p)=>a+p.v,0)/pts.length:0,best=pts.length?Math.max(...pts.map(p=>p.v)):0;
+    panel=`<div class="sc-card"><div class="sc-h"><i style="background:${CATS[k][1]}"></i><b>${esc(nm(k))}</b><span>${pts.length?'ср. '+f1(av)+' · лучший '+best:'нет результатов'}${g>=1?' · цель '+g:''}</span></div>${pts.length?lineChart(pts,CATS[k][1],g):'<div class="gt">'+(g>=1?'Цель: '+g+'. ':'')+'Добавьте первый результат ниже.</div>'}</div>`;
+  }
+  $('#cpanel').innerHTML=panel;
+  $('#sl').innerHTML=sc.slice(-6).reverse().map(x=>`<li style="--c:${CATS[x.sub][1]}"><span class="x">${esc(nm(x.sub))}<span class="m">${fd(x.date)}</span></span><b>${x.score}</b><button data-sd="${x.id}" aria-label="Удалить">×</button></li>`).join('');
+  drawGoals();drawErrStats();
+}
+function drawErrStats(){
+  if(!esTab||!S.subs.includes(esTab))esTab=S.subs.find(k=>S.errs.some(e=>e.sub===k))||S.subs[0]||null;
+  $('#etabs').innerHTML=S.subs.map(k=>tabBtn('data-et',k,nm(k),esTab===k)).join('');
+  if(!esTab){$('#epanel').innerHTML='<div class="gt">Отметьте свои предметы на экране «Персонализация».</div>';return}
+  const es=S.errs.filter(e=>e.sub===esTab);
+  if(!es.length){$('#epanel').innerHTML='<div class="sc-card"><div class="gt">По этому предмету ошибок пока нет. Записывайте их в «Дневнике» с номером задания.</div></div>';return}
+  const g={};es.forEach(e=>{const k=(e.n||'').replace(/^№\s*/,'').trim()||'без номера';g[k]=(g[k]||0)+1});
+  const rows=Object.entries(g).sort((a,b)=>b[1]-a[1]),tot=es.length,fx=es.filter(e=>e.fixed).length,col=CATS[esTab][1];
+  $('#epanel').innerHTML=`<div class="sc-card"><div class="sc-h"><b>Доля ошибок по заданиям</b><span>всего ${tot}</span></div>${rows.slice(0,12).map(([k,c])=>{const p=Math.round(c/tot*100);return `<div class="eb"><span class="en2">${k==='без номера'?'без №':'№'+esc(k)}</span><div class="bar"><i style="width:${p}%;background:${col}"></i></div><b>${p}%</b><small>${c}</small><button type="button" class="em" data-em="${k==='без номера'?'':esc(k)}" aria-label="Убрать одну ошибку">−</button></div>`}).join('')}${rows.length>12?`<div class="gt">и ещё ${rows.length-12}</div>`:''}<div class="gt">Доля считается от всех записанных ошибок по предмету.</div></div>`;
+}
+document.addEventListener('click',e=>{let b;
+  if(b=e.target.closest('[data-ct]')){scTab=scTab===b.dataset.ct?null:b.dataset.ct;drawScores();return}
+  if(b=e.target.closest('[data-et]')){esTab=b.dataset.et;drawErrStats();return}
+  if(b=e.target.closest('[data-em]')){const k=b.dataset.em,ix=S.errs.findIndex(x=>x.sub===esTab&&((x.n||'').replace(/^№\s*/,'').trim()===k));
+    if(ix>=0){S.errs.splice(ix,1);save();drawErrStats()}}
+});
 function drawGoals(){
   const last=k=>{const a=S.scores.filter(x=>x.sub===k).sort((a,b)=>a.date.localeCompare(b.date));return a.length?a[a.length-1].score:null};
   const op=S.spOpen!==false;
@@ -454,12 +621,12 @@ document.addEventListener('click',e=>{if(!e.target.closest('[data-sph]'))return;
   S.spOpen=S.spOpen===false;save();drawGoals();const b=document.querySelector('.sph');if(b)b.focus()});
 document.addEventListener('change',e=>{const p=e.target.dataset&&e.target.dataset.sp;if(!p)return;
   S.subs=SUBJ.filter(x=>x===p?e.target.checked:S.subs.includes(x));
-  save();fillCats();fillSubs();drawScores()});
+  save();fillCats();fillSubs();drawScores();drawExams();tick()});
 document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.g;if(!k)return;
   const v=Math.round(Number(e.target.value));
   if(e.target.value!==''&&v>=1&&v<=100)S.goals[k]=v;else delete S.goals[k];
   save();drawScores()});
-fillSubs();drawSettings();drawScores();
+fillSubs();drawSettings();drawScores();drawExams();
 function drawStats(){
   const m0=mon(new Date()),ks=[...Array(7)].map((_,i)=>{const x=new Date(m0);x.setDate(x.getDate()+i);return key(x)});
   const wt=S.tasks.filter(t=>ks.includes(t.date)),wd=wt.filter(t=>t.done).length,pct=wt.length?Math.round(wd/wt.length*100):0;
@@ -469,27 +636,34 @@ function drawStats(){
 }
 function showP(id){
   $('#fab').hidden=id!=='p1';
-  ['p1','p2'].forEach(p=>{$('#'+p).hidden=p!==id});
+  ['p1','p2','p3','p4'].forEach(p=>{$('#'+p).hidden=p!==id});
+  if(id==='p3')drawDiary();
+  if(id==='p2')drawErrStats();
+  if(id==='p4'){drawExams();drawSettings();drawGoals()}
   document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===id));
   window.scrollTo(0,0);
 }
-document.addEventListener('click',e=>{const b=e.target.closest('#nav button');if(b)showP(b.dataset.p)});
+document.addEventListener('click',e=>{const b=e.target.closest('#nav button');if(b)showP(b.dataset.p);const g=e.target.closest('[data-go]');if(g)showP(g.dataset.go)});
 drawStats();
 function plural(n,f){n=Math.abs(n)%100;const k=n%10;return n>10&&n<20?f[2]:k>1&&k<5?f[1]:k===1?f[0]:f[2]}
+function nearest(){const now=new Date();let b=null;
+  S.subs.forEach(k=>{const d=S.exams[k];if(!d)return;const t=parse(d);t.setHours(10,0,0,0);if(t>now&&(!b||t<b.t))b={k,t,d}});return b}
 function tick(){
   const el=$('#tm4'),tg=$('#tg');
+  drawSmalls();
   tg.textContent=S.tmode==='w'?'таймер':'будни';
   tg.setAttribute('aria-label',S.tmode==='w'?'Показать таймер':'Показать будние дни');
-  if(!S.exam){el.innerHTML='<div class="lk-top">Укажите дату первого экзамена</div>';return}
+  const nb=nearest();
+  if(!nb){const any=S.subs.some(k=>S.exams[k]),h=`<div class="lk-top">${any?'Все экзамены позади':'Укажите даты экзаменов'}</div>${any?'':'<button type="button" class="link" data-go="p4">Открыть «Персонализацию»</button>'}`;
+    if(el._h!==h){el._h=h;el.innerHTML=h}return}
+  const top=`До ближайшего экзамена · ${esc(nm(nb.k))}`;
   if(S.tmode==='w'){
-    const d=new Date();d.setHours(0,0,0,0);const ex=parse(S.exam);let n=0;
+    const d=new Date();d.setHours(0,0,0,0);const ex=parse(nb.d);let n=0;
     for(;d<ex;d.setDate(d.getDate()+1)){const w=d.getDay();if(w>0&&w<6)n++}
-    el.innerHTML=`<div class="lk-top">До ЕГЭ осталось</div><div class="lk-d">${n}</div><div class="lk-cap">${plural(n,['будний день','будних дня','будних дней'])} · без учёта праздников</div>`;return}
-  const t=parse(S.exam);t.setHours(10,0,0,0);
-  const s=Math.floor((t-new Date())/1000);
-  if(s<=0){el.innerHTML='<div class="lk-top">Экзамен уже начался</div>';return}
-  const d=Math.floor(s/86400),p=v=>String(v).padStart(2,'0');
-  el.innerHTML=`<div class="lk-top">До ЕГЭ осталось</div><div class="lk-d">${d}</div><div class="lk-cap">${plural(d,['день','дня','дней'])}</div><div class="lk-t">${p(Math.floor(s%86400/3600))}:${p(Math.floor(s%3600/60))}:${p(s%60)}</div><div class="lk-cap">часов · минут · секунд</div>`;
+    el.innerHTML=`<div class="lk-top">${top}</div><div class="lk-d">${n}</div><div class="lk-cap">${plural(n,['будний день','будних дня','будних дней'])} · без учёта праздников</div>`;return}
+  const sec=Math.floor((nb.t-new Date())/1000);
+  const d=Math.floor(sec/86400),p=v=>String(v).padStart(2,'0');
+  el.innerHTML=`<div class="lk-top">${top}</div><div class="lk-d">${d}</div><div class="lk-cap">${plural(d,['день','дня','дней'])}</div><div class="lk-t">${p(Math.floor(sec%86400/3600))}:${p(Math.floor(sec%3600/60))}:${p(sec%60)}</div><div class="lk-cap">часов · минут · секунд</div>`;
 }
 document.addEventListener('click',e=>{if(e.target.closest('#tg')){S.tmode=S.tmode==='w'?'t':'w';save();tick()}});
 setInterval(tick,1000);tick();
@@ -528,6 +702,89 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeOv()});
 setInterval(()=>{if(sel===key(new Date())&&$('#ov1').hidden&&$('#ov2').hidden)render()},60000);
+
+/* ---- даты экзаменов, месяц, свайпы ---- */
+function drawExams(){
+  const today=key(new Date());
+  const rows=S.subs.map(k=>{const d=S.exams[k]||'';let t='Укажите дату';
+    if(d){const n=Math.round((parse(d)-parse(today))/864e5);t=n>0?'через '+n+' '+plural(n,['день','дня','дней']):n===0?'сегодня':'уже прошёл'}
+    return `<div class="er"><i style="background:${CATS[k][1]}"></i><div class="en"><span>${esc(nm(k))}</span><small>${t}</small></div><input type="date" data-ex="${k}" value="${d}" aria-label="Дата экзамена: ${esc(nm(k))}"></div>`}).join('');
+  $('#exl').innerHTML=rows||'<div class="gt" style="padding:12px 0">Сначала отметьте свои предметы выше, и здесь появятся даты экзаменов.</div>';
+}
+document.addEventListener('click',e=>{if(!e.target.closest('[data-exh]'))return;
+  S.exOpen=S.exOpen===false;save();drawExams();const b=document.querySelector('[data-exh]');if(b)b.focus()});
+document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.ex;if(!k)return;
+  if(e.target.value)S.exams[k]=e.target.value;else delete S.exams[k];
+  save();drawExams();tick()});
+function monthHtml(sd,today){
+  const first=new Date(sd.getFullYear(),sd.getMonth(),1),last=new Date(sd.getFullYear(),sd.getMonth()+1,0),st=mon(first);
+  const rows=Math.round((mon(last)-st)/(7*864e5))+1;
+  let h='<div class="dow">'+DN.map(d=>`<span>${d}</span>`).join('')+'</div><div class="mg">';
+  for(let i=0;i<rows*7;i++){const d=new Date(st);d.setDate(st.getDate()+i);const k=key(d),ts=S.tasks.filter(t=>t.date===k);
+    const cols=[...new Set(ts.map(t=>CATS[t.cat][1]))].slice(0,3);
+    h+=`<button class="d mc${k===sel?' on':''}${k===today?' today':''}${d.getMonth()!==sd.getMonth()?' out':''}" data-d="${k}" aria-label="${d.getDate()}"><strong>${d.getDate()}</strong><span class="dots">${cols.map(c=>`<i style="background:${c}"></i>`).join('')}</span></button>`}
+  return h+'</div>';
+}
+function shift(n){const d=parse(sel);
+  if(view==='month'){const y=d.getFullYear(),m=d.getMonth()+n;sel=key(new Date(y,m,Math.min(d.getDate(),new Date(y,m+1,0).getDate())))}
+  else{d.setDate(d.getDate()+7*n);sel=key(d)}
+  render()}
+function swipe(el,fn){let x0=0,y0=0,t0=0;
+  el.addEventListener('touchstart',e=>{const t=e.touches[0];x0=t.clientX;y0=t.clientY;t0=Date.now()},{passive:true});
+  el.addEventListener('touchend',e=>{const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;
+    if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5&&Date.now()-t0<800)fn(dx<0?1:-1)},{passive:true});
+}
+swipe($('#top'),shift);swipe($('.dayhead'),shift);swipe($('#allday'),shift);
+
+/* ---- дневник ---- */
+const MOODS=[['😞','Тяжело'],['🙁','Не очень'],['😐','Нормально'],['🙂','Хорошо'],['😄','Отлично']],MC=['#ff3b30','#ff9500','#ffcc00','#34c759','#30b0c7'];
+let mdSel=null;
+function drawDiary(){
+  const today=key(new Date()),md=mdSel||today,cur=S.mood[md]||0;
+  const days=[...Array(14)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-13+i);return key(d)});
+  const vals=days.slice(-7).map(k=>S.mood[k]).filter(Boolean),avg=vals.length?vals.reduce((a,b)=>a+b,0)/vals.length:0;
+  const pd=parse(md),dl=md===today?'сегодня':pd.getDate()+' '+MN[pd.getMonth()];
+  $('#mood').innerHTML=`<div class="sc-h"><b>Настроение · ${dl}</b><span>${avg?'за 7 дней: '+f1(avg)+' из 5':'отметьте, как вы себя чувствуете'}</span></div>
+    <div class="moods">${MOODS.map((m,i)=>`<button type="button" class="mo${cur===i+1?' on':''}" data-mo="${i+1}" aria-pressed="${cur===i+1}"><span>${m[0]}</span><small>${m[1]}</small></button>`).join('')}</div>
+    <div class="mstrip">${days.map(k=>{const v=S.mood[k];return `<button type="button" class="md${k===md?' sel':''}" data-md="${k}" aria-label="${fd(k)}"><i style="${v?'background:'+MC[v-1]:''}"></i><small>${k.slice(8)}</small></button>`}).join('')}</div>`;
+  const esv=$('#esub');if(!S.subs.includes(esv.value))esv.value=S.subs[0]||'';
+  $('#epills').innerHTML=S.subs.length?S.subs.map(k=>`<button type="button" class="pl${k===esv.value?' on':''}" data-ep="${k}" role="radio" aria-checked="${k===esv.value}"><i style="background:${CATS[k][1]}"></i>${esc(nm(k))}</button>`).join(''):'<div class="gt">Сначала отметьте свои предметы на экране «Персонализация».</div>';
+  $('#nl').innerHTML=S.notes.map(n=>`<li class="ad note" style="--c:var(--ac)"><div class="adt"><span>${esc(n.text)}</span><small>${fd(n.date)}</small></div><button data-nd="${n.id}" aria-label="Удалить">×</button></li>`).join('');
+}
+document.addEventListener('click',e=>{
+  const t=e.target;let b;
+  if(b=t.closest('[data-mo]')){const v=+b.dataset.mo,k=mdSel||key(new Date());if(S.mood[k]===v)delete S.mood[k];else S.mood[k]=v;save();drawDiary();return}
+  if(b=t.closest('[data-md]')){mdSel=b.dataset.md===key(new Date())?null:b.dataset.md;drawDiary();return}
+  if(b=t.closest('[data-ep]')){$('#esub').value=b.dataset.ep;drawDiary();return}
+  if(b=t.closest('[data-nd]')){S.notes=S.notes.filter(y=>y.id!==b.dataset.nd);save();drawDiary();return}
+  if(t.closest('[data-eundo]')){S.errs=S.errs.filter(y=>y.id!==lastErr);lastErr=null;save();$('#efm').textContent='';drawDiary()}
+});
+let lastErr=null;
+$('#ef').onsubmit=e=>{e.preventDefault();
+  const sub=$('#esub').value,n=$('#en').value.trim().replace(/^№\s*/,''),m=$('#efm');
+  m.className='fm';
+  if(!sub){m.textContent='Сначала выберите предмет.';return}
+  if(!n){m.textContent='Укажите номер задания.';return}
+  const r={id:uid(),date:key(new Date()),sub,n};S.errs.unshift(r);lastErr=r.id;
+  $('#en').value='';save();
+  m.className='fm ok';m.innerHTML='Записано: '+esc(nm(sub))+' · №'+esc(n)+' <button type="button" class="link" data-eundo>Отменить</button>'};
+$('#nf').onsubmit=e=>{e.preventDefault();const text=$('#nt').value.trim();if(!text)return;
+  S.notes.unshift({id:uid(),date:key(new Date()),text});$('#nt').value='';save();drawDiary()};
+drawDiary();
+
+var lastSm='';
+function drawSmalls(){
+  const now=new Date(),ex=S.subs.filter(k=>S.exams[k]).map(k=>{const t=parse(S.exams[k]);t.setHours(10,0,0,0);return{k,t,d:S.exams[k]}}).sort((a,b)=>a.t-b.t);
+  const R=24,C=2*Math.PI*R;
+  const html=ex.map(x=>{const sec=Math.floor((x.t-now)/1000),past=sec<=0;let n;
+    if(S.tmode==='w'){const d=new Date();d.setHours(0,0,0,0);const e=parse(x.d);n=0;for(;d<e;d.setDate(d.getDate()+1)){const w=d.getDay();if(w>0&&w<6)n++}}
+    else n=Math.max(0,Math.floor(sec/86400));
+    const p=past?1:Math.max(0,Math.min(1,1-sec/864e5/365)),c=CATS[x.k][1];
+    return `<div class="sm"><div class="smr"><svg viewBox="0 0 56 56" width="56" height="56" aria-hidden="true"><circle cx="28" cy="28" r="${R}" fill="none" style="stroke:var(--fill)" stroke-width="5"/><circle cx="28" cy="28" r="${R}" fill="none" style="stroke:${c}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${(C*p).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 28 28)"/></svg><b class="smn">${past?'✓':n}</b></div><span class="smt" style="color:${c}">${esc(nm(x.k))}</span><small>${S.tmode==='w'?'будн. до ':'до '}${x.d.slice(8)}.${x.d.slice(5,7)}</small></div>`}).join('');
+  if(html!==lastSm){$('#smalls').innerHTML=html;lastSm=html}
+  $('#smalls').hidden=!html;
+}
+try{if(window.top!==window.self)document.documentElement.classList.add('emb')}catch(e){document.documentElement.classList.add('emb')}
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 </script>
 </body>
