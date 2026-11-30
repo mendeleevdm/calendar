@@ -402,6 +402,14 @@ input,select,textarea{font-size:16px!important}
 .fbars{display:flex;align-items:flex-end;gap:6px;height:84px;margin-top:16px}
 .fbars div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;font-size:10px;color:var(--mu)}
 .fbars i{display:block;width:100%;border-radius:6px;background:var(--g,var(--ac));opacity:.9}
+
+/* ===== цитата дня ===== */
+.qdc{margin:8px 0 12px;padding:16px 18px;background:var(--card);border:1px solid var(--hi);border-radius:26px;box-shadow:var(--sh,none);-webkit-backdrop-filter:blur(30px) saturate(190%);backdrop-filter:blur(30px) saturate(190%)}
+.qk{text-transform:uppercase;letter-spacing:.16em;font-size:10px;font-weight:600;color:var(--mu);margin-bottom:8px}
+.qt{font-size:19px;line-height:1.35;font-weight:600;letter-spacing:-.2px}
+.qa{margin-top:10px;font-size:13px;color:var(--mu)}
+.qk{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.qdc{position:relative;overflow:hidden}.qdc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--g)}
 </style>
 </head>
 <body>
@@ -414,6 +422,7 @@ input,select,textarea{font-size:16px!important}
     <button type="button" id="tg" class="tg"></button>
     <div class="smalls" id="smalls" hidden></div>
   </header>
+<section id="qd" class="qdc" aria-label="Цитата дня"></section>
 <section id="yw" class="ywc" aria-label="Дни до первого экзамена"></section>
   <div id="wkc"><div id="top"></div>
   <div class="dayhead"><h3 id="dt"></h3><div class="sub2"><span id="ds"></span><button class="link" id="carry">Перенести на завтра</button></div></div>
@@ -725,12 +734,15 @@ function drawStats(){
   $('#wtop').innerHTML=`<div class="wtc"><div class="wtl"><span class="cap">Неделя</span><b class="wtp">${pct}%</b></div><div class="bar"><i style="width:${pct}%"></i></div><div class="hint2">Выполнено ${wd} из ${wt.length} дел на этой неделе</div></div>`;
   $('#ws').innerHTML=rows||'<div class="hint2">Дел на этой неделе пока нет</div>';
 }
+var QUOTES=[{"t": "Оставайтесь голодными, оставайтесь безрассудными.", "a": "Стив Джобс · Apple"}, {"t": "Единственный способ делать великие дела — любить то, что делаешь.", "a": "Стив Джобс · Apple"}, {"t": "Ваше время ограничено — не тратьте его на чужую жизнь.", "a": "Стив Джобс · Apple"}, {"t": "Успех — плохой учитель.", "a": "Билл Гейтс · Microsoft"}, {"t": "Риск возникает от незнания того, что ты делаешь.", "a": "Уоррен Баффет"}, {"t": "Лучшая инвестиция — это инвестиция в себя.", "a": "Уоррен Баффет"}, {"t": "Если что-то достаточно важно, делай это, даже когда шансы против тебя.", "a": "Илон Маск · Tesla, SpaceX"}, {"t": "Мы упрямы в целях и гибки в деталях.", "a": "Джефф Безос · Amazon"}, {"t": "Веришь ли ты, что сможешь, или веришь, что нет, — ты прав.", "a": "Генри Форд · Ford"}, {"t": "Качество — это делать правильно, когда никто не смотрит.", "a": "Генри Форд · Ford"}, {"t": "Самый большой риск — не рисковать вообще.", "a": "Марк Цукерберг · Meta"}, {"t": "Чтобы начать, нужно перестать говорить и начать делать.", "a": "Уолт Дисней"}, {"t": "Я не терпел неудач — я нашёл 10 000 способов, которые не работают.", "a": "Томас Эдисон"}, {"t": "К чёрту сомнения, давай сделаем это!", "a": "Ричард Брэнсон · Virgin"}, {"t": "Всегда делай больше, чем от тебя ждут.", "a": "Ларри Пейдж · Google"}, {"t": "Делай, что можешь, с тем, что имеешь, там, где ты есть.", "a": "Теодор Рузвельт"}, {"t": "Власть у тебя над разумом, а не над внешними событиями.", "a": "Марк Аврелий"}, {"t": "Воображение важнее знаний.", "a": "Альберт Эйнштейн"}, {"t": "Разум — вот единственный предел.", "a": "Арнольд Шварценеггер"}, {"t": "Отдыхай в конце, а не посередине.", "a": "Коби Брайант"}, {"t": "Всё кажется невозможным, пока не сделано.", "a": "Нельсон Мандела"}, {"t": "Я проигрывал снова и снова — именно поэтому я побеждаю.", "a": "Майкл Джордан"}, {"t": "Неважно, как медленно ты идёшь, лишь бы не останавливался.", "a": "Конфуций"}, {"t": "Кто не готовится, тот готовится провалиться.", "a": "Бенджамин Франклин"}, {"t": "Успех — не случайность, а труд.", "a": "Пеле"}, {"t": "Невозможное — просто громкое слово.", "a": "Мухаммед Али"}, {"t": "Простота — высшая степень изощрённости.", "a": "Леонардо да Винчи"}, {"t": "Путь в тысячу ли начинается с первого шага.", "a": "Лао-цзы"}, {"t": "Чтобы победить по-крупному, иногда нужно крупно рискнуть.", "a": "Билл Гейтс · Microsoft"}, {"t": "Радоваться успеху приятно, но важнее учиться на неудачах.", "a": "Билл Гейтс · Microsoft"}, {"t": "Самые недовольные клиенты — главный источник знаний.", "a": "Билл Гейтс · Microsoft"}, {"t": "Репутацию строят 20 лет, а губят за пять минут.", "a": "Уоррен Баффет"}, {"t": "Время — друг прекрасного бизнеса и враг посредственного.", "a": "Уоррен Баффет"}, {"t": "Я не прыгаю через планки в два метра, а ищу те, что можно просто переступить.", "a": "Уоррен Баффет"}, {"t": "Бизнес, который делает только деньги, — плохой бизнес.", "a": "Генри Форд · Ford"}, {"t": "Когда всё против тебя, помни: самолёт взлетает против ветра.", "a": "Генри Форд · Ford"}, {"t": "Кто перестал учиться, тот стар — и в 20, и в 80.", "a": "Генри Форд · Ford"}, {"t": "Неудача — это шанс начать заново, но уже умнее.", "a": "Генри Форд · Ford"}, {"t": "Если все двигаются вперёд вместе, успех приходит сам.", "a": "Генри Форд · Ford"}, {"t": "Возможности в бизнесе как автобусы: следующий всегда на подходе.", "a": "Ричард Брэнсон · Virgin"}, {"t": "Большой бизнес начинается с малого.", "a": "Ричард Брэнсон · Virgin"}, {"t": "Ходить учишься не по правилам, а падая и вставая.", "a": "Ричард Брэнсон · Virgin"}, {"t": "Если у тебя ничего не ломается, ты недостаточно новаторствуешь.", "a": "Илон Маск · Tesla, SpaceX"}, {"t": "Чтобы создавать новое, будь готов, что тебя не поймут.", "a": "Джефф Безос · Amazon"}, {"t": "Это не эксперимент, если заранее знаешь, что получится.", "a": "Джефф Безос · Amazon"}, {"t": "Лучший сервис — когда клиенту не нужно звонить: всё просто работает.", "a": "Джефф Безос · Amazon"}, {"t": "Большинство «внезапных успехов» на деле росли годами.", "a": "Стив Джобс · Apple"}, {"t": "Работа займёт полжизни — делай то, что считаешь великим делом.", "a": "Стив Джобс · Apple"}, {"t": "Великие основатели действуют быстро и не ждут разрешения.", "a": "Сэм Альтман · OpenAI"}, {"t": "Индустрия не уважает традиции — она уважает только новаторство.", "a": "Сатья Наделла · Microsoft"}, {"t": "Все наши мечты могут сбыться, если хватит смелости за ними идти.", "a": "Уолт Дисней"}, {"t": "Финишной черты не существует.", "a": "Фил Найт · Nike"}, {"t": "Боль плюс размышление равно прогресс.", "a": "Рэй Далио"}, {"t": "Если не сдаёшься, шанс всё ещё есть.", "a": "Джек Ма · Alibaba"}, {"t": "Стремись быть не человеком успеха, а человеком ценности.", "a": "Альберт Эйнштейн"}, {"t": "Гений — это один процент вдохновения и девяносто девять потения.", "a": "Томас Эдисон"}, {"t": "Возможность упускают, потому что она одета в рабочий комбинезон.", "a": "Томас Эдисон"}, {"t": "Не считай дни — делай так, чтобы дни считались.", "a": "Мухаммед Али"}, {"t": "Бери полезное, отбрасывай лишнее, добавляй своё.", "a": "Брюс Ли"}, {"t": "Мы страдаем чаще в воображении, чем в реальности.", "a": "Сенека"}, {"t": "Поверь, что сможешь, — и ты уже на полпути.", "a": "Теодор Рузвельт"}, {"t": "Одни хотят, чтобы это случилось, другие делают так, чтобы случилось.", "a": "Майкл Джордан"}];
+function drawQuote(){const el=$('#qd');if(!el||!QUOTES)return;const d=new Date(),doy=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5),q=QUOTES[doy%QUOTES.length];
+  el.innerHTML='<div class="qk">Цитата дня</div><div class="qt">'+esc(q.t)+'</div><div class="qa">— '+esc(q.a)+'</div>'}
 function drawYear(){const el=$('#yw');if(!el)return;const b=nearest(),td=new Date();td.setHours(0,0,0,0);
   let left=null;if(b){const e=parse(b.d);e.setHours(0,0,0,0);left=Math.max(0,Math.round((e-td)/864e5))}
   const filled=left===null?0:Math.min(365,Math.max(0,365-left));let sq='';
   for(let i=0;i<365;i++)sq+='<i class="'+(i<filled?'f':'')+(left!==null&&left>0&&i===filled?' n':'')+'"'+(i<=filled?' style="--c:hsl('+Math.round(215+Math.min(i,filled)/365*140)+' 90% 62%)"':'')+'></i>';
   const cap=left===null?'<span>Укажите дату экзамена в «Персонализации»</span>':'<span><b>'+left+'</b> '+plural(left,['день','дня','дней'])+' до экзамена · '+esc(nm(b.k))+'</span><span>'+filled+' из 365</span>';
-  el.innerHTML='<div class="yc">'+cap+'</div><div class="yg">'+sq+'</div>'}
+  el.innerHTML='<div class="yc">'+cap+'</div><div class="yg">'+sq+'</div>';drawQuote()}
 const FK='egefocus';let FT={dur:25,sub:null,mode:'focus',run:false,end:0,left:25*60000};
 try{Object.assign(FT,JSON.parse(localStorage.getItem(FK)||'{}'))}catch(e){}
 if(!Array.isArray(S.focus))S.focus=[];
@@ -765,7 +777,7 @@ document.addEventListener('click',e=>{const t=e.target;
     const s=t.closest('[data-fs]');if(s){FT.sub=FT.sub===s.dataset.fs?null:s.dataset.fs;fsave();fSubs()}}});
 setInterval(()=>{if(FT.run){if(FT.end<=Date.now())fDone();else fDraw()}},250);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&FT.run){fWake();fDraw()}});
-if(FT.run&&FT.end<=Date.now())fDone();fSubs();fStats();fDraw();
+if(FT.run&&FT.end<=Date.now())fDone();fSubs();fStats();fDraw();drawQuote();
 function showP(id){
   $('#fab').hidden=id!=='p1';
   ['p1','p2','p3','p4','p5'].forEach(p=>{$('#'+p).hidden=p!==id});
