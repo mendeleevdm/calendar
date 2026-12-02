@@ -2,6 +2,10 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
+<script src="https://cdn.jsdelivr.net/npm/firebase@10.7.1/firebase-app-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/firebase@10.7.1/firebase-auth-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/firebase@10.7.1/firebase-firestore-compat.js"></script>
+
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>План ЕГЭ</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -12,6 +16,26 @@
 <meta name="theme-color" id="tc" content="#eaf0fb">
 
 <style>
+#toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom,0px));transform:translate(-50%,12px);max-width:86vw;padding:12px 18px;border-radius:14px;background:var(--tx);color:var(--acx,#fff);font-size:14px;font-weight:500;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:60}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#toast.bad{background:#ff3b30;color:#fff}
+/* ===== аккаунт и облачная синхронизация ===== */
+.authgate{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(10,10,14,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.authgate[hidden]{display:none}
+.authbox{width:100%;max-width:360px;background:var(--card);border:1px solid var(--hi);border-radius:26px;padding:26px 22px;box-shadow:var(--sh,0 20px 60px rgba(0,0,0,.3));-webkit-backdrop-filter:blur(30px) saturate(190%);backdrop-filter:blur(30px) saturate(190%);text-align:center}
+.authlogo{font-size:34px;margin-bottom:6px}
+.authbox .hint2{margin:0 0 16px}
+.authbox form{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+.authbox input{width:100%;box-sizing:border-box}
+.authbox .link{display:block;width:100%;margin-top:4px;text-align:center}
+
+.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;box-sizing:border-box;padding:13px;border-radius:14px;border:1px solid #dadce0;background:#fff;color:#1f1f1f;font:inherit;font-size:15px;font-weight:600;cursor:pointer;margin-bottom:14px}
+.gbtn svg{width:18px;height:18px;flex:none}
+.aor{position:relative;text-align:center;margin:-2px 0 14px;color:var(--mu);font-size:12px}
+.aor span{background:var(--card);position:relative;padding:0 10px}
+.aor::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--bd)}
+#aerr{min-height:16px;color:#ff3b30;font-size:13px;text-align:left}
+
 :root{--bg:#eef2f0;--card:#fff;--tx:#17233a;--mu:#6a7686;--bd:#dbe2df;--ac:#1f6f5c;--acx:#fff;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1715;--card:#18221f;--tx:#e8efec;--mu:#92a29c;--bd:#27342f;--ac:#4cc3a4;--acx:#0b1512;color-scheme:dark}}
@@ -410,9 +434,53 @@ input,select,textarea{font-size:16px!important}
 .qa{margin-top:10px;font-size:13px;color:var(--mu)}
 .qk{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 .qdc{position:relative;overflow:hidden}.qdc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--g)}
+
+/* ===== карточка дела, без полос прокрутки ===== */
+*{scrollbar-width:none;-ms-overflow-style:none}*::-webkit-scrollbar{display:none;width:0;height:0}
+.dsh{width:100%;max-width:560px;background:var(--sheet);-webkit-backdrop-filter:blur(40px) saturate(190%);backdrop-filter:blur(40px) saturate(190%);border:1px solid var(--hi);border-bottom:0;border-radius:28px 28px 0 0;padding:8px 16px calc(18px + env(safe-area-inset-bottom,0px));max-height:90vh;overflow:auto;box-shadow:0 -10px 40px rgba(0,0,0,.25);animation:dsup .34s cubic-bezier(.2,.9,.25,1)}
+@keyframes dsup{from{transform:translateY(60px);opacity:0}}
+.dgrab{width:38px;height:5px;border-radius:3px;background:var(--bd);margin:2px auto 6px}
+.dtop{display:flex;justify-content:flex-end}.dtop button{background:none;border:0;color:var(--ac);font-size:16px;font-weight:600;padding:6px 2px;cursor:pointer}
+.dhead{padding:0 2px 14px}.dtitle{font-size:24px;font-weight:700;letter-spacing:-.3px;line-height:1.2;overflow-wrap:anywhere}
+.dsub{margin-top:6px;color:var(--mu);font-size:14px}
+.dch{display:inline-flex;margin-top:10px;padding:5px 12px;border-radius:14px;font-size:13px;font-weight:600;color:var(--c);background:color-mix(in srgb,var(--c) 16%,transparent)}
+.dgrp{background:var(--card);border:1px solid var(--hi);border-radius:18px;overflow:hidden;margin-bottom:12px}
+.drow{display:flex;align-items:center;gap:10px;width:100%;padding:13px 14px;border:0;border-top:1px solid var(--bd);background:none;font:inherit;font-size:16px;color:var(--tx);text-align:left;cursor:pointer;position:relative;box-sizing:border-box}
+.dgrp>:first-child{border-top:0}
+.drow .dv{margin-left:auto;color:var(--mu);font-size:15px}
+.drow .chev{color:var(--mu);font-size:20px;line-height:1;transition:transform .25s}.drow.open .chev{transform:rotate(90deg)}
+.drow.opt{padding-left:24px;background:var(--fill)}.drow .ck2{margin-left:auto;color:var(--ac);font-weight:700}
+.drow.danger{color:#ff3b30;justify-content:center}
+.sw{margin-left:auto;width:51px;height:31px;border-radius:16px;background:var(--fill);border:1px solid var(--bd);box-sizing:border-box;position:relative;transition:background .25s;flex:none}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:25px;height:25px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.3);transition:transform .25s}
+.sw.on{background:#34c759;border-color:#34c759}.sw.on::after{transform:translateX(20px)}
+.drow input[type=date]{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px}
+
+/* ===== без полос прокрутки ===== */
+*{scrollbar-width:none;-ms-overflow-style:none}
+*::-webkit-scrollbar{display:none;width:0;height:0}
 </style>
 </head>
 <body>
+<div id="authgate" class="authgate" hidden>
+  <div class="authbox">
+    <div class="authlogo">🔐</div>
+    <h2 class="ph" style="margin-bottom:4px">Вход</h2>
+    <p class="hint2" id="authhint">Войдите, чтобы ваши данные сохранялись в облаке и были доступны на любом устройстве.</p>
+    <button type="button" id="agoogle" class="gbtn"><svg viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.9 2.4 30.3 0 24 0 14.6 0 6.4 5.4 2.5 13.2l7.9 6.1C12.3 13.1 17.6 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.6c-.5 2.9-2.2 5.4-4.6 7.1l7.2 5.6c4.2-3.9 6.7-9.6 6.7-17.2z"/><path fill="#FBBC05" d="M10.4 28.3c-.5-1.5-.8-3.1-.8-4.8s.3-3.3.8-4.8l-7.9-6.1C.9 15.9 0 19.8 0 23.5s.9 7.6 2.5 10.9z"/><path fill="#34A853" d="M24 47c6.3 0 11.6-2.1 15.4-5.6l-7.2-5.6c-2 1.4-4.7 2.2-8.2 2.2-6.4 0-11.7-3.6-13.6-8.9l-7.9 6.1C6.4 41.6 14.6 47 24 47z"/></svg>Войти через Google</button>
+    <div class="aor"><span>или по почте</span></div>
+    <form id="authform">
+      <input type="email" id="aemail" placeholder="Почта" required autocomplete="email">
+      <input type="password" id="apass" placeholder="Пароль (минимум 6 символов)" required minlength="6" autocomplete="current-password">
+      <div class="fm" id="aerr" role="alert"></div>
+      <button type="submit" id="asub">Войти</button>
+    </form>
+    <button type="button" class="link" id="atoggle">Нет аккаунта? Создать</button>
+    <button type="button" class="link" id="aforgot">Забыли пароль?</button>
+    <button type="button" class="link" id="askip">Продолжить без входа</button>
+  </div>
+</div>
+
 <noscript><p style="padding:16px">Для работы календаря нужен JavaScript. Откройте страницу в браузере (Safari, Chrome).</p></noscript>
 <div class="w">
   
@@ -482,6 +550,7 @@ input,select,textarea{font-size:16px!important}
   </div>
   <div id="p4" hidden>
     <h2 class="ph">Персонализация</h2>
+    <section id="acc" style="margin-bottom:18px"><h3>Аккаунт</h3><div id="accbox"></div></section>
     <section id="thm" style="margin-bottom:18px"><h3>Оформление</h3><div class="seg" id="thseg"><button type="button" data-th="light">Светлая</button><button type="button" data-th="dark">Тёмная</button><button type="button" data-th="">Авто</button></div></section>
     <section id="gsec" style="margin-bottom:18px"><h3>Мои предметы и цели по баллам</h3><div id="gs"></div></section>
     <section id="exs">
@@ -525,7 +594,7 @@ const SUBJ=['mat','rus','soc','his','phy','chem','inf','bio','geo','lit','eng','
 if(!Array.isArray(S.subs)){const u=SUBJ.filter(k=>S.scores.some(x=>x.sub===k)||S.goals[k]>=1);S.subs=u.length?u:['mat','rus']}
 if(!S.exams)S.exams={};
 if(S.exam){S.subs.forEach(k=>{if(!S.exams[k])S.exams[k]=S.exam});S.exam=''}
-const save=()=>{try{localStorage.setItem('egeplan',JSON.stringify(S))}catch(e){}};
+const save=()=>{try{localStorage.setItem('egeplan',JSON.stringify(S))}catch(e){}pushCloud()};
 const pad=n=>String(n).padStart(2,'0');
 const key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const parse=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
@@ -538,8 +607,15 @@ const nm=k=>(S.cats&&S.cats[k])||CATS[k][0];
 function fillCats(){const ks=[...S.subs,...['oth','mock','life','rest'].filter(k=>!S.subs.includes(k))];$('#cat').innerHTML=ks.map(k=>`<option value="${k}">${esc(nm(k))}</option>`).join('')}
 fillCats();
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,5);
-function gen(keys){let ch=false;S.rec.forEach(r=>keys.forEach((k,i)=>{
-  if(k<r.start||!r.days.includes(i))return;
+var REPM={day:'Каждый день',weekdays:'По будням',week:'Каждую неделю',biweek:'Каждые 2 недели',month:'Каждый месяц'};
+function recText(r){return r.mode?REPM[r.mode]:r.days.map(d=>DAYN[d]).join(', ')}
+function recHit(r,k){if(k<r.start||(r.until&&k>r.until))return false;
+  const d=parse(k),d0=parse(r.start),wd=(d.getDay()+6)%7,diff=Math.round((d-d0)/864e5);
+  switch(r.mode){case'day':return true;case'weekdays':return wd<5;case'week':return diff%7===0;case'biweek':return diff%14===0;
+    case'month':return d.getDate()===Math.min(d0.getDate(),new Date(d.getFullYear(),d.getMonth()+1,0).getDate());
+    default:return r.days.includes(wd)}}
+function gen(keys){let ch=false;S.rec.forEach(r=>keys.forEach(k=>{
+  if(!recHit(r,k))return;
   if(S.skip.includes(r.id+'|'+k)||S.tasks.some(t=>t.rid===r.id&&t.date===k))return;
   S.tasks.push({id:uid(),date:k,text:r.text,time:r.time,end:r.end,cat:r.cat,done:false,rid:r.id});ch=true}));return ch}
 
@@ -627,7 +703,7 @@ function drawSettings(){
   $('#stb').innerHTML='<p class="hint">Переименуйте предметы под себя.</p>'
    +Object.keys(CATS).map(k=>`<label class="cn"><i style="background:${CATS[k][1]}"></i><input type="text" data-cn="${k}" value="${esc(nm(k))}" maxlength="24" aria-label="Название"></label>`).join('')
    +'<p class="hint">Повторяющиеся занятия</p>'
-   +(S.rec.length?'<ul>'+S.rec.map(r=>`<li style="--c:${CATS[r.cat][1]}"><span class="x">${esc(r.text)}<span class="m">${r.days.map(d=>DAYN[d]).join(', ')}${r.time?' · '+r.time+(r.end?'–'+r.end:''):''}</span></span><button data-rd="${r.id}" aria-label="Удалить">×</button></li>`).join('')+'</ul>':'<p class="hint">Пока нет. Отметьте дни недели, когда добавляете дело.</p>');
+   +(S.rec.length?'<ul>'+S.rec.map(r=>`<li style="--c:${CATS[r.cat][1]}"><span class="x">${esc(r.text)}<span class="m">${recText(r)}${r.time?' · '+r.time+(r.end?'–'+r.end:''):''}</span></span><button data-rd="${r.id}" aria-label="Удалить">×</button></li>`).join('')+'</ul>':'<p class="hint">Пока нет. Отметьте дни недели, когда добавляете дело.</p>');
 }
 document.addEventListener('change',e=>{
   const k=e.target.dataset&&e.target.dataset.cn;if(!k)return;
@@ -830,6 +906,8 @@ function openAdd(h){const d=parse(sel);$('#sht').textContent='Новое дел�
   $('#tm').value=h!=null?pad(h)+':00':'';$('#te').value=h!=null&&h<23?pad(h+1)+':00':'';$('#fm').textContent='';
   $('#ov1').hidden=false;document.body.style.overflow='hidden';setTimeout(()=>$('#tx').focus(),60)}
 function closeOv(){$('#ov1').hidden=true;$('#ov2').hidden=true;document.body.style.overflow='';cur=null}
+var dsOpen=false;
+const dfull=k=>{const d=parse(k);return d.getDate()+' '+MN[d.getMonth()]+' '+d.getFullYear()};
 function openAS(id){const t=S.tasks.find(x=>x.id===id);if(!t)return;cur=id;
   $('#ast').textContent=t.text+(t.time?' · '+t.time+(t.end?'–'+t.end:''):'');
   $('#asd').textContent=t.done?'Вернуть в планы':'Отметить выполненным';
@@ -945,10 +1023,61 @@ function drawSmalls(){
 }
 try{if(window.top!==window.self)document.documentElement.classList.add('emb')}catch(e){document.documentElement.classList.add('emb')}
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+
+var FB_CFG={apiKey:"AIzaSyDKEmh29yx_sz57JlTqoHVfp4MZkBoN1wY",authDomain:"vogue-4b2fe.firebaseapp.com",projectId:"vogue-4b2fe",storageBucket:"vogue-4b2fe.firebasestorage.app",messagingSenderId:"129011118681",appId:"1:129011118681:web:3a15e2320aaf6989967748",measurementId:"G-XH2VS7Z797"};
+var fbAuth=null,fbDB=null,curUser=null,authMode='in',cloudTimer=null;
+function fbReady(){return typeof firebase!=='undefined'&&FB_CFG.apiKey}
+function authErr(e){var m={'auth/email-already-in-use':'Такая почта уже зарегистрирована.','auth/invalid-email':'Неверный формат почты.','auth/weak-password':'Пароль слишком короткий (минимум 6 символов).','auth/wrong-password':'Неверный пароль.','auth/user-not-found':'Пользователь с такой почтой не найден.','auth/too-many-requests':'Слишком много попыток. Попробуйте позже.','auth/invalid-credential':'Неверная почта или пароль.','auth/network-request-failed':'Нет соединения с сервером.','auth/popup-blocked':'Браузер заблокировал всплывающее окно. Разрешите всплывающие окна для этого сайта и попробуйте снова.','auth/popup-closed-by-user':'Окно входа было закрыто раньше, чем вход завершился.','auth/cancelled-popup-request':'Уже выполняется другой вход, подождите.','auth/unauthorized-domain':'Этот адрес сайта не разрешён в настройках Firebase (Authorized domains).'};return m[e.code]||'Ошибка: '+e.message}
+function loadCloud(uid){fbDB.collection('users').doc(uid).get().then(function(doc){
+    if(doc.exists){Object.assign(S,doc.data()||{});try{localStorage.setItem('egeplan',JSON.stringify(S))}catch(e){}render()}
+    else fbDB.collection('users').doc(uid).set(JSON.parse(JSON.stringify(S))).catch(function(e){console.error(e)})
+  }).catch(function(e){console.error(e)})}
+function pushCloud(){if(!curUser||!fbDB)return;clearTimeout(cloudTimer);
+  cloudTimer=setTimeout(function(){fbDB.collection('users').doc(curUser.uid).set(JSON.parse(JSON.stringify(S))).catch(function(e){console.error(e)})},1200)}
+function drawAcc(){var el=$('#accbox');if(!el)return;
+  if(curUser)el.innerHTML='<div class="drow nb"><span>Вы вошли как</span><span class="dv">'+esc(curUser.email)+'</span></div><div class="drow nb"><span>Синхронизация</span><span class="dv" id="accsync">включена</span></div><button type="button" class="drow danger" id="alogout">Выйти</button>';
+  else el.innerHTML=fbReady()?'<button type="button" class="drow" id="aopen"><span>Войти или создать аккаунт</span><span class="chev">›</span></button><div class="hint2">Данные хранятся только на этом устройстве, пока вы не вошли.</div>':'<div class="hint2">Облачные аккаунты ещё не настроены.</div>'}
+function toast(msg,bad){var t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';document.body.appendChild(t)}
+  t.textContent=msg;t.className=bad?'bad':'';t.classList.add('on');clearTimeout(window.__toastT);
+  window.__toastT=setTimeout(function(){t.classList.remove('on')},3200)}
+function fbInit(){if(!fbReady())return;
+  try{firebase.initializeApp(FB_CFG);fbAuth=firebase.auth();fbDB=firebase.firestore();
+    fbAuth.setPersistence&&fbAuth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(function(){})
+  }catch(e){console.error(e);return}
+  var first=true;
+  fbAuth.onAuthStateChanged(function(u){var was=curUser;curUser=u;drawAcc();
+    if(u){$('#aerr').style.color='';$('#aerr').textContent='';$('#authgate').hidden=true;document.body.style.overflow='';
+      if(!first||!was)toast('Вы вошли как '+u.email);
+      loadCloud(u.uid)}
+    first=false})}
+document.addEventListener('click',function(e){
+  if(e.target.closest('#aopen')){$('#authgate').hidden=false;document.body.style.overflow='hidden';return}
+  if(e.target.closest('#agoogle')){var gb=$('#agoogle');if(gb.disabled)return;gb.disabled=true;var gtxt=gb.textContent;gb.textContent='Входим…';$('#aerr').style.color='';$('#aerr').textContent='';
+    var gdone=false,gto=setTimeout(function(){if(gdone)return;gdone=true;gb.disabled=false;gb.textContent=gtxt;
+      $('#aerr').textContent='Окно входа не открылось. Если приложение добавлено на экран «Домой», откройте сайт в обычном Safari и войдите там один раз.'},8000);
+    fbAuth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(function(e){if(gdone)return;gdone=true;clearTimeout(gto);$('#aerr').textContent=authErr(e)})
+      .finally(function(){if(gdone)return;gdone=true;clearTimeout(gto);gb.disabled=false;gb.textContent=gtxt});return}
+  if(e.target.closest('#askip')){$('#authgate').hidden=true;document.body.style.overflow='';return}
+  if(e.target.closest('#alogout')){fbAuth.signOut();return}
+  if(e.target.closest('#atoggle')){authMode=authMode==='in'?'up':'in';$('#asub').textContent=authMode==='in'?'Войти':'Создать аккаунт';$('#authhint').textContent=authMode==='in'?'Войдите, чтобы ваши данные сохранялись в облаке и были доступны на любом устройстве.':'Создайте аккаунт, чтобы не потерять свои данные.';$('#aerr').textContent='';return}
+  if(e.target.closest('#aforgot')){var em=$('#aemail').value.trim();if(!em){$('#aerr').style.color='';$('#aerr').textContent='Сначала введите почту.';return}
+    fbAuth.sendPasswordResetEmail(em).then(function(){$('#aerr').style.color='var(--ac)';$('#aerr').textContent='Письмо для сброса пароля отправлено.'}).catch(function(e){$('#aerr').style.color='';$('#aerr').textContent=authErr(e)});return}
+});
+document.addEventListener('submit',function(e){if(e.target.id!=='authform')return;e.preventDefault();
+  var sb=$('#asub');if(sb.disabled)return;var em=$('#aemail').value.trim(),pw=$('#apass').value;$('#aerr').style.color='';$('#aerr').textContent='';
+  var stxt=sb.textContent;sb.disabled=true;sb.textContent='Входим…';
+  var fn=authMode==='in'?fbAuth.signInWithEmailAndPassword(em,pw):fbAuth.createUserWithEmailAndPassword(em,pw);
+  fn.catch(function(e){$('#aerr').textContent=authErr(e)}).finally(function(){sb.disabled=false;sb.textContent=stxt})});
+document.addEventListener('click',function(e){if(e.target.closest('#alogout'))setTimeout(function(){toast('Вы вышли из аккаунта')},50)});
+fbInit();drawAcc();
 </script>
 <script>
 ['gesturestart','gesturechange','gestureend'].forEach(function(t){document.addEventListener(t,function(e){e.preventDefault()},{passive:false})});
 document.addEventListener('touchmove',function(e){if(e.touches.length>1)e.preventDefault()},{passive:false});
+</script>
+<script>
+/* Счётчик посетителей (GoatCounter). Впишите свой код между кавычками, например var c='mysite'; */
+(function(){var c='mendeleevdm';if(!c||location.protocol==='file:')return;var s=document.createElement('script');s.async=1;s.src='https://gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://'+c+'.goatcounter.com/count');document.head.appendChild(s)})();
 </script>
 </body>
 </html>
